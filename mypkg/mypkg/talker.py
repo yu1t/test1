@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Int16
+from person_msg.msg import Person
+
 
 def main():
     rclpy.init()
     node = Node("talker")
-    pub = node.create_publisher(Int16, "countup", 10)
+    pub = node.create_publisher(Person, "person", 10)
     n = 0
 
     def cb():
         nonlocal n
-        msg = Int16()
-        msg.data = n
+        msg = Person()
+        msg.name = "太郎"
+        msg.age = n % 256
         pub.publish(msg)
         n += 1
 
@@ -24,7 +26,8 @@ def main():
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":
